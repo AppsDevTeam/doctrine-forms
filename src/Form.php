@@ -13,8 +13,12 @@ class Form extends \ADT\Forms\Form
 	protected ?EntityManagerInterface $entityManager = null;
 	protected ?EntityFormMapper $entityMapper = null;
 	protected ?Entity $entity = null;
+	// keyed by spl_object_id() of the component: spl_object_hash() is deprecated since PHP 8.6
+	/** @var array<int, Closure> */
 	protected array $componentFormMappers = [];
+	/** @var array<int, Closure> */
 	protected array $componentEntityMappers = [];
+	/** @var array<int, Closure> */
 	protected array $componentEntityFactories = [];
 
 	public function getEntityManager(): ?EntityManagerInterface
@@ -75,34 +79,34 @@ class Form extends \ADT\Forms\Form
 
 	public function getComponentFormMapper(IComponent $component): ?Closure
 	{
-		return $this->componentFormMappers[spl_object_hash($component)] ?? null;
+		return $this->componentFormMappers[spl_object_id($component)] ?? null;
 	}
 
 	public function setComponentFormMapper(IComponent $component, Closure $formMapper): self
 	{
-		$this->componentFormMappers[spl_object_hash($component)] = $formMapper;
+		$this->componentFormMappers[spl_object_id($component)] = $formMapper;
 		return $this;
 	}
 
 	public function getComponentEntityMapper(IComponent $component): ?Closure
 	{
-		return $this->componentEntityMappers[spl_object_hash($component)] ?? null;
+		return $this->componentEntityMappers[spl_object_id($component)] ?? null;
 	}
 
 	public function setComponentEntityMapper(IComponent $component, Closure $entityMapper): self
 	{
-		$this->componentEntityMappers[spl_object_hash($component)] = $entityMapper;
+		$this->componentEntityMappers[spl_object_id($component)] = $entityMapper;
 		return $this;
 	}
 
 	public function getComponentEntityFactory(IComponent $component): ?Closure
 	{
-		return $this->componentEntityFactories[spl_object_hash($component)] ?? null;
+		return $this->componentEntityFactories[spl_object_id($component)] ?? null;
 	}
 
 	public function setComponentEntityFactory(IComponent $component, Closure $entityFactory): self
 	{
-		$this->componentEntityFactories[spl_object_hash($component)] = $entityFactory;
+		$this->componentEntityFactories[spl_object_id($component)] = $entityFactory;
 		return $this;
 	}
 }
